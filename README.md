@@ -16,14 +16,28 @@ Organized by **DevArts Lab, Boston MA** — adapted from the [Urban Institute's 
 
 ## Prerequisites
 
-Node.js **v24** is required:
+Node.js **v24+** is required. Use any Node version manager you prefer:
 
 ```bash
+# nvm
 nvm install 24
 nvm use 24
+
+# fnm
+fnm install 24
+fnm use 24
+
+# asdf
+asdf install nodejs 24
+asdf local nodejs 24
+
+# volta
+volta install node@24
 ```
 
 `.nvmrc` and `.node-version` files are included so `nvm use` (or fnm, asdf, volta) will pick the correct version automatically.
+
+> **Note:** `npm run dev` and `npm run build` will automatically verify your Node version before starting. If it's too old, you'll get a clear error with install instructions.
 
 ## Getting Started
 

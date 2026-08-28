@@ -2,8 +2,14 @@
   "name": "guaranteed-income-persian-americans",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
-    "dev": ". \"$HOME/.nvm/nvm.sh\" && nvm use 24 && next dev --turbopack",
+    "check-node": "node scripts/check-node.mjs",
+    "predev": "npm run check-node",
+    "prebuild": "npm run check-node",
+    "dev": "next dev --turbopack",
     "dev:vercel": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
