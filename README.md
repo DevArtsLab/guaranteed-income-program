@@ -6,7 +6,7 @@ Organized by **DevArts Lab, Boston MA** — adapted from the [Urban Institute's 
 
 ## Tech Stack
 
-- **Next.js 15.3.5** (App Router, Turbopack)
+- **Next.js 16** (App Router, Turbopack)
 - **TypeScript**
 - **Tailwind CSS v4**
 - **next-intl v4** — bilingual EN + FA with RTL support
@@ -16,14 +16,14 @@ Organized by **DevArts Lab, Boston MA** — adapted from the [Urban Institute's 
 
 ## Prerequisites
 
-Node.js **v22 LTS** is required (Next.js 15 is incompatible with Node.js v25+):
+Node.js **v24** is required:
 
 ```bash
-nvm install 22
-nvm use 22
+nvm install 24
+nvm use 24
 ```
 
-An `.nvmrc` file is included so `nvm use` will pick the correct version automatically.
+`.nvmrc` and `.node-version` files are included so `nvm use` (or fnm, asdf, volta) will pick the correct version automatically.
 
 ## Getting Started
 
