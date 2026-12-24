@@ -13,7 +13,7 @@
     "dev:vercel": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint ."
   },
   "dependencies": {
     "@fontsource/vazirmatn": "^5.2.8",
