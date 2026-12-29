@@ -210,7 +210,7 @@ main() {
   if [[ -f "package.json" ]]; then
     echo ""
     info "Installing dependencies..."
-    npm install
+    npm install --ignore-scripts
     success "Dependencies installed"
   fi
 
