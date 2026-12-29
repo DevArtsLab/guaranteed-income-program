@@ -47,15 +47,15 @@ done
 
 # --- Read required Node version from project config ---
 get_required_version() {
-  if [ -f ".nvmrc" ]; then
+  if [[ -f ".nvmrc" ]]; then
     tr -d '[:space:]' < .nvmrc
     return
   fi
-  if [ -f ".node-version" ]; then
+  if [[ -f ".node-version" ]]; then
     tr -d '[:space:]' < .node-version
     return
   fi
-  if [ -f "package.json" ]; then
+  if [[ -f "package.json" ]]; then
     grep -oE '"node"\s*:\s*"[^"]*"' package.json 2>/dev/null | grep -oE '[0-9]+' | head -1
     return
   fi
@@ -69,14 +69,14 @@ version_gte() {
   local cur_major req_major
   cur_major=$(echo "$current" | sed 's/^v//' | cut -d. -f1)
   req_major=$(echo "$required" | sed 's/^v//' | cut -d. -f1)
-  [ "${cur_major:-0}" -ge "${req_major:-0}" ]
+  [[ "${cur_major:-0}" -ge "${req_major:-0}" ]]
 }
 
 # --- Detect which Node version manager the user has ---
 detect_manager() {
   # nvm is a shell function, not a binary - check for its install location
   local nvm_dir="${NVM_DIR:-$HOME/.nvm}"
-  if [ -s "$nvm_dir/nvm.sh" ]; then
+  if [[ -s "$nvm_dir/nvm.sh" ]]; then
     echo "nvm"
     return
   fi
@@ -166,7 +166,7 @@ main() {
   info "Scanning project requirements..."
 
   REQUIRED=$(get_required_version)
-  if [ -z "$REQUIRED" ]; then
+  if [[ -z "$REQUIRED" ]]; then
     fail "Cannot determine required Node version. Add .nvmrc, .node-version, or engines.node in package.json."
   fi
   info "Project requires Node v${REQUIRED}+"
@@ -181,7 +181,7 @@ main() {
   if version_gte "$CURRENT" "$REQUIRED"; then
     success "Node version is sufficient"
   else
-    if [ "$CHECK_ONLY" = true ]; then
+    if [[ "$CHECK_ONLY" = true ]]; then
       fail "Node v${REQUIRED}+ required, found ${CURRENT}. Run without --check to install automatically."
     fi
     warn "Node needs to be updated"
@@ -200,14 +200,14 @@ main() {
     fi
   fi
 
-  if [ "$CHECK_ONLY" = true ]; then
+  if [[ "$CHECK_ONLY" = true ]]; then
     echo ""
     success "All checks passed."
     exit 0
   fi
 
   # npm install
-  if [ -f "package.json" ]; then
+  if [[ -f "package.json" ]]; then
     echo ""
     info "Installing dependencies..."
     npm install
@@ -215,7 +215,7 @@ main() {
   fi
 
   # Start dev server
-  if [ "$RUN_DEV" = true ] && [ -f "package.json" ]; then
+  if [[ "$RUN_DEV" = true ]] && [[ -f "package.json" ]]; then
     echo ""
     info "Starting development server..."
     info "Press Ctrl+C to stop."

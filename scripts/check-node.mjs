@@ -13,8 +13,8 @@ if (!required) {
   process.exit(1);
 }
 
-const major = parseInt(process.version.slice(1), 10);
-const requiredMajor = parseInt(required.replace(/[^\d]/g, ""), 10);
+const major = Number.parseInt(process.version.slice(1), 10);
+const requiredMajor = Number.parseInt(required.replace(/[^\d]/g, ""), 10);
 
 if (major < requiredMajor) {
   console.error(
