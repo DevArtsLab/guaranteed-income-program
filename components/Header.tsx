@@ -54,9 +54,11 @@ export default function Header() {
 
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
-          <div
+          <button
+            type="button"
             className="absolute inset-0 bg-black/50 backdrop-blur-sm"
             onClick={() => setMobileOpen(false)}
+            aria-label={t("close")}
           />
           <div className="absolute top-0 end-0 h-full w-72 max-w-full bg-surface shadow-2xl overflow-y-auto">
             <div className="flex items-center justify-between p-4 border-b border-border bg-primary">
